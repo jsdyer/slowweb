@@ -8,6 +8,7 @@ import unittest
 from xml.etree import ElementTree as ET
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
+from postcards import postcards
 from build import amount, build, estimate, read_editions, simulator
 
 
@@ -47,6 +48,29 @@ class Records(unittest.TestCase):
         row["network"]["all_observed_responses_finished"]=False
         self.assertNotIn("new-task", simulator(ROOT, [row], key))
         self.assertIn("demo-100000", simulator(ROOT, [], key))
+
+    def test_postcards_count_both_files_and_accept_another_place(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            for folder in ('config','web'):
+                shutil.copytree(ROOT/folder,root/folder)
+            config=root/'config/postcards.json'
+            cards=json.loads(config.read_text())
+            self.assertEqual({row[2] for row in cards}, {
+                'Alberta','British Columbia','Manitoba','New Brunswick','Newfoundland and Labrador',
+                'Northwest Territories','Nova Scotia','Nunavut','Ontario','Prince Edward Island',
+                'Quebec','Saskatchewan','Yukon'})
+            self.assertEqual(len({row[3] for row in cards}),len(cards))
+            cards.append(['another','Another & more','Nova Scotia','harbour.svg','A ferry','Hello!'])
+            config.write_text(json.dumps(cards))
+            options=ET.fromstring(postcards(root,root))
+            self.assertEqual(len(options),len(cards))
+            for opt,(slug,place,_,art,alt,_) in zip(options,cards):
+                page=root/opt.get('data-page')
+                self.assertIn(f'?page={slug}#play',page.read_text())
+                self.assertEqual(opt.get('data-alt'),alt)
+                self.assertIn(place,opt.text)
+                self.assertEqual(int(opt.get('data-bytes')),page.stat().st_size+(root/'web'/art).stat().st_size)
 
     def test_partial_or_inaccessible_document_has_no_speed_claim(self):
         row={'outcome':'completed','network':{'encoded_bytes':7000,'finished':1,'all_observed_responses_finished':True}}

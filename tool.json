@@ -1,13 +1,15 @@
 {
   "id": "slowweb",
   "title": "Slow Web",
-  "description": "Try a dial-up simulator with optional modem sounds. Compare 14.4K, 33.6K, 56K, DSL and fibre using real page sizes from dated browser checks with JavaScript off.",
+  "description": "Load illustrated postcards from every Canadian province and territory over simulated dial-up, DSL or fibre. Try modem sounds and measured website sizes.",
   "category": "explorers",
   "tags": [
     "low bandwidth",
     "JavaScript",
     "dial-up",
     "Halifax",
+    "Canadian postcards",
+    "pixel art",
     "community networks",
     "web performance",
     "dial-up simulator",

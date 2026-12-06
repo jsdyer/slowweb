@@ -3,7 +3,7 @@
 [Open Slow Web](https://coolcode.ca/slowweb/) · [Browse the dated task records](https://coolcode.ca/slowweb/records/)
 
 <!-- coolcode:guide -->
-Connect a simulated 56K modem and watch a Halifax ferry postcard arrive in strips. Race the same bytes over DSL and fibre, try your own speed or turn on the modem tones. The dated receipts below show which tasks worked with JavaScript off.
+Connect a simulated 56K modem and watch the northern lights arrive in strips. Shuffle through illustrated postcards from every province and territory. Race the same bytes over DSL and fibre, try your own speed or turn on the modem tones. The dated receipts below show which tasks worked with JavaScript off.
 <!-- /coolcode:guide -->
 
 Slow Web follows everyday tasks on selected public pages from Halifax Transit, CoolCode, Chebucto Community Net, Vancouver Community Network, W3C and NPR. Every homepage result can be read with JavaScript off. The optional browser filters and line-rate selector run locally. The first published collection contains two separate observations on 27 November 2026. Seven tasks were in the first pass and eight in the second. This provides a same-day comparison, not a long-term trend.
@@ -12,9 +12,11 @@ Slow Web follows everyday tasks on selected public pages from Halifax Transit, C
 
 Open [the modem](https://coolcode.ca/slowweb/#play) and press **Connect**, or tap any speed to replay the page at that rate. Select **Modem sound** for a short synthesized dial and handshake on rates through 56 kb/s. The panel below the picture names the selected connection. A light and underline mark its current state (ready, loading, paused or done). Pause, resume, restart or run the clock at 10×. This changes playback speed while preserving the selected line rate and simulated transfer time. Each bar shows the fraction that connection could receive by the same simulated time. The clock stops when the selected connection finishes. A custom rate such as 53.2 kb/s can model a particular line. Changing the page size or typing a custom rate resets the clock.
 
-The pixel postcard is original illustrative artwork. Each complete, nonempty receipt in the latest edition supplies an actual measured byte total and links to that dated record. The Dartmouth archive size is the starting example when available. You can also choose a labelled example or type a byte count. All options use the same illustration and an invented rendering order so you can compare speeds directly. Rates are decimal. For example, 102,847 bytes at 56 kb/s takes about 14.7 seconds before overhead. The sound plays over the transfer and adds no setup time. Reduced-motion mode keeps the picture visible while the clock counts.
+Choose a page with the arrows or the menu. **Shuffle postcards** picks a different Canadian scene, including Yellowknife’s northern lights, a Halifax ferry and a polar bear at Churchill. Reload keeps the selected page. Link to a specific postcard with [a page parameter](https://coolcode.ca/slowweb/?page=moraine#play). **Open postcard** opens its small standalone HTML page. The model counts that file and its original SVG illustration in bytes before compression. Real transfers can use compression and caching.
 
-The controls and generated audio run locally. No modem call is placed. No selected values leave the browser or persist after closing the page. The normal standalone page loads CoolCode's aggregate page counter. The [compact V2 view](https://coolcode.ca/slowweb/?embed=1#play) hides the navigation and receipt table. The shared counter skips embedded frames. With JavaScript disabled the standalone page still provides the dated checks and static estimates.
+The other menu groups let you try a measured size or a size of your own. Each complete, nonempty receipt in the latest edition supplies an actual measured byte total and links to that dated record. The themed browser drawings are illustrations. The simulator invents the rendering order. Rates are decimal. For example, 102,847 bytes at 56 kb/s takes about 14.7 seconds before overhead. The sound plays over the transfer and adds no setup time. Reduced-motion mode keeps the picture visible while the clock counts.
+
+The controls and generated audio run locally. No modem call is placed. The selected page ID stays in the browser history entry for reload. Loading a postcard requests its artwork from the site, and an explicit page link includes its ID. The simulator sends no custom rates or byte counts. The normal standalone page loads CoolCode's aggregate page counter. The [compact V2 view](https://coolcode.ca/slowweb/?embed=1#play) hides the navigation and receipt table. The shared counter skips embedded frames. With JavaScript disabled the standalone page still provides the dated checks and static estimates.
 
 ## What a receipt measures
 
@@ -45,6 +47,8 @@ Set CHROMIUM_PATH to an existing compatible executable if available. A managed c
 The site publishes a permanent subject profile and a timestamped task receipt under records/ for each observed visit, plus a machine-readable JSON edition and status probe. The site preserves older editions if the current set of tasks changes. The same offline build runs on a source change and after a successful scheduled refresh. A failed test does not deploy new pages.
 
 ## Expand or customize
+
+To add a postcard, save a self-contained 480 × 182 SVG in **web/cards/**. Append a row to **config/postcards.json** with a unique slug, place, region, artwork path relative to web, alternative text and greeting. The first entry opens by default. The build writes a standalone page, counts its HTML and SVG bytes and fills the picker. For a new measured task, optionally add a themed illustration to **web/page-art.mjs**. Other tasks get a generic web icon with their own task title.
 
 For simulator presets edit **web/modem-model.mjs**. Add a positive decimal kb/s value and its display name to `presets`. For example sizes edit `simulator()` in **scripts/build.py**. Rebuild and run the tests above. Commit the source and tests to main. The Pages workflow publishes the generated site after checks pass.
 

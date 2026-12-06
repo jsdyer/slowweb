@@ -1,14 +1,23 @@
 <section id="play" hidden aria-labelledby="dial-title">
-  <div class="dial-intro"><h2 id="dial-title">Take the web back to dial-up</h2><p>Press Connect or tap a speed. Watch the same Halifax postcard arrive one strip at a time.</p></div>
+  <div class="dial-intro"><h2 id="dial-title">Take the web back to dial-up</h2><p>Pick a page and press Connect. Tap a speed to race it again, or shuffle the Canadian postcards.</p></div>
+  <div class="picker">
+    <label for="sample">Choose a page</label>
+    <button type="button" id="prev" aria-label="Previous page">←</button>
+    <select id="sample">{{SAMPLES}}</select>
+    <button type="button" id="next" aria-label="Next page">→</button>
+    <button type="button" id="shuffle">Shuffle postcards</button>
+    <label id="own-size" hidden>Bytes <input type="number" id="custom-size" inputmode="numeric" min="1" max="1000000000000" step="1" value="100000"></label>
+    <span id="provenance"></span>
+  </div>
   <div class="desk">
     <div class="console">
       <div class="monitor">
-        <div class="titlebar"><span aria-hidden="true">▣</span> Harbour Browser <span class="chrome" aria-hidden="true">_ □ ×</span></div>
-        <div class="address">Location <span>harbour.local/postcard.htm</span></div>
+        <div class="titlebar"><span aria-hidden="true">▣</span> Postcard Browser <span class="chrome" aria-hidden="true">_ □ ×</span></div>
+        <div class="address">Location <span></span></div>
         <div class="screen">
-          <div class="masthead">Greetings from Halifax! <span>Nova Scotia · Canada</span></div>
-          <div class="scene"><img src="./harbour.svg" width="480" height="182" alt="A passenger ferry crossing Halifax Harbour at sunset in pixel art"></div>
-          <div class="guestbook">~ Welcome to my little corner of the Internet ~</div>
+          <div class="masthead" aria-live="polite" aria-atomic="true"></div>
+          <div class="scene"><img width="480" height="182" alt=""></div>
+          <div class="guestbook"></div>
         </div>
         <div class="bar"><progress id="progress" max="1" value="0" aria-label="Simulated transfer"></progress><span id="percent">Ready</span></div>
       </div>
@@ -26,10 +35,5 @@
       <label class="own">Your rate in kb/s <input type="number" id="custom-rate" inputmode="decimal" min="0.1" max="100000000" step="any" placeholder="e.g. 53.2"></label>
     </div>
   </div>
-  <div class="sample">
-    <label>Page size <select id="sample">{{SAMPLES}}</select></label>
-    <label id="own-size" hidden>Bytes <input type="number" id="custom-size" inputmode="numeric" min="1" max="1000000000000" step="1" value="100000"></label>
-    <span id="provenance"></span>
-  </div>
-  <p class="fine">The postcard illustrates the selected byte count. Times exclude dialling, network delays and rendering. Optional synthesized modem tones play at speeds up to 56 kb/s. The 10× button speeds up playback while the clock shows simulated time. <a href="#results" class="full-only">See the browser checks ↓</a><a href="./#play" target="_top" class="embedded-only">Open Slow Web and its sources ↗</a></p>
+  <p class="fine">Postcards use the sizes of their HTML and artwork before compression. Measured examples borrow a real page’s byte count and show an illustration. The loading order is simulated. Times exclude dialling, network delays and rendering. Optional synthesized modem tones play at speeds up to 56 kb/s. The 10× button speeds up playback while the clock shows simulated time. <a href="#results" class="full-only">See the browser checks ↓</a><a href="./#play" target="_top" class="embedded-only">Open Slow Web and its sources ↗</a></p>
 </section>

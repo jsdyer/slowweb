@@ -37,7 +37,7 @@
 #play button:hover:not(:disabled){border-color:#153f3b}
 #play #connect{background:#12524c;color:white;flex:1;font-size:1.12rem}
 #play button[aria-pressed=true]{background:#c1ebd6;border:2px solid #15534c;box-shadow:0 2px 0 #15534c}
-.actions,.feedback,.own,.sample,.sample label{display:flex;align-items:center;gap:.45rem}
+.actions,.feedback,.own{display:flex;align-items:center;gap:.45rem}
 .feedback,.own{justify-content:space-between}
 .feedback{font-size:.85rem;min-height:2.7rem}
 .feedback label{display:flex;align-items:center;gap:.35rem;cursor:pointer;white-space:nowrap}
@@ -50,9 +50,6 @@
 .track span{display:block;height:100%;background:#186959}
 .own{margin-top:.7rem}
 #play input[type=number]{width:8rem;font:1rem var(--mono)}
-.sample{flex-wrap:wrap;border-top:1px solid #9eafaa;margin-top:1rem;padding-top:.85rem;font-size:.86rem}
-.sample label{max-width:100%}
-#play select{max-width:min(25rem,100%);flex:1}
 #provenance{font-size:.83rem}
 #play .fine{font-size:.83rem;line-height:1.45;margin:.75rem 0 0;max-width:100%}
 #results{scroll-margin-top:1rem}
@@ -68,12 +65,10 @@
  .desk>* , .operator>*{width:100%}
  .actions{order:-3}.feedback{order:-2;min-height:2rem}.console{order:-1}
  #play h3{margin-top:.5rem}
- .sample label{width:100%}
  .modem{margin-top:.65rem;padding-block:.38rem}
  .ticker{font-size:.78rem}
  .guestbook{font-size:.73rem}
  .dial-intro p{font-size:.95rem}
- .sample label:first-child{display:grid;gap:.2rem}
  #play select{width:100%}
 }
 @media(prefers-reduced-motion:reduce){.bar progress{visibility:hidden}}
@@ -95,8 +90,20 @@
  .embed .address,.embed .guestbook,.embed .masthead span{display:none}
  .embed .masthead{padding:.28rem}
  .embed .modem{margin-top:.45rem}
- .embed .sample{margin-top:.45rem;padding-top:.45rem}
  .embed .own{margin-top:.3rem}
  .embed #play{padding:.55rem}
 }
 @media(min-width:510px) and (max-width:700px){#speeds{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
+.picker{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin:0 0 .85rem}
+.picker>label:first-child{font-size:.94rem;font-weight:700}
+#play .picker button{min-width:42px;font-size:1.2rem;line-height:1}
+#play #sample{flex:1 1 18rem;font-size:1rem}
+#provenance a{color:#104b51;font-weight:700}
+@media(max-width:700px){
+ .picker{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.28rem .38rem;margin-bottom:.55rem}
+ .picker>label,.picker>#provenance,.picker>#shuffle{grid-column:1/-1}
+ #play #sample{width:100%;text-overflow:ellipsis}
+ #provenance{font-size:.76rem}
+ .picker #shuffle{min-height:36px;font-size:.9rem}
+}

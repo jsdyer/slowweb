@@ -1,4 +1,5 @@
 import {presets, duration, clock, advance} from './modem-model.mjs';
+import {illustration} from './page-art.mjs';
 import {ring, silence} from './modem-sound.mjs';
 
 const $ = id => document.getElementById(id);
@@ -113,22 +114,63 @@ $('connect').onclick=()=>{
 $('restart').onclick=()=>run(true);
 $('fast').onclick=()=>{scale=scale===1?10:1;state();};
 $('sound').onchange=()=>{if (!$('sound').checked) silence(); else if (phase==='running') playTone();};
+function restorePage() {
+  const key=new URL(location.href).searchParams.get('page') || history.state?.slowWebPage;
+  if (Array.from(sample.options).some(o=>o.value===key)) sample.value=key;
+}
 function source() {
   const option=sample.selectedOptions[0], note=$('provenance');
   $('own-size').hidden=sample.value!=='custom';
-  if (option.dataset.receipt) {
+  const url=new URL(location.href);
+  if (url.searchParams.has('page')) url.searchParams.set('page',sample.value);
+  history.replaceState({...history.state,slowWebPage:sample.value},'',url);
+  const data=option.dataset;
+  const region=document.createElement('span');
+  region.textContent=data.subtitle || (data.receipt?'Measured size · Illustrated preview':'Example size · Illustrated preview');
+  heading.replaceChildren(data.title,region);
+  footer.textContent='~ '+(data.message || (data.receipt?'See the dated receipt for the original website.':'Welcome to my little corner of the Internet!'))+' ~';
+  play.querySelector('.address span').textContent='retro.local/'+sample.value+'.htm';
+  const art=data.art ? {src:data.art,alt:data.alt} : illustration(sample.value);
+  image.alt=art.alt;
+  image.src=art.src;
+  if (data.receipt || data.page) {
     const link=document.createElement('a');
-    link.href=option.dataset.receipt;
+    link.href=data.receipt || data.page;
     if (embedded) link.target='_top';
-    link.textContent='Measured '+option.dataset.date+' · View receipt';
-    note.replaceChildren(link);
-  } else note.textContent='Example size';
+    link.textContent=data.receipt ? 'Measured '+data.date+' · View receipt' : 'Open postcard';
+    note.replaceChildren(link,data.page?' · HTML + artwork, before compression':'');
+  } else note.textContent=sample.value==='custom'?'Choose a size to simulate.':'Example size';
   reset();
 }
+function choose(step) {
+  sample.selectedIndex=(sample.selectedIndex+step+sample.length)%sample.length;
+  source();
+}
+$('prev').onclick=()=>choose(-1);
+$('next').onclick=()=>choose(1);
+const cards=Array.from(sample.options).filter(o=>o.dataset.page);
+$('shuffle').disabled=cards.length<2;
+$('shuffle').onclick=()=>{
+  const others=cards.filter(o=>o.value!==sample.value);
+  sample.value=others[Math.floor(Math.random()*others.length)].value;
+  source();
+};
 sample.onchange=source;
 size.oninput=reset;
-custom.oninput=()=>{rate=custom.value===''&&!custom.validity.badInput ? 56 : custom.valueAsNumber;reset();};
+function readRate() {
+  rate=custom.value===''&&!custom.validity.badInput ? 56 : custom.valueAsNumber;
+}
+custom.oninput=()=>{readRate();reset();};
+window.addEventListener('pageshow',event=>{
+  if (event.persisted) return;
+  const oldRate=rate;
+  restorePage();
+  readRate();
+  if (rate!==oldRate || bytes!==pickedSize() || history.state?.slowWebPage!==sample.value) source();
+});
 window.addEventListener('pagehide',()=>{stop();if (phase==='running') {phase='paused';state();}});
+restorePage();
+readRate();
 source();
 play.hidden=false;
 
