@@ -3,10 +3,18 @@
 [Open Slow Web](https://coolcode.ca/slowweb/) · [Browse the dated task records](https://coolcode.ca/slowweb/records/)
 
 <!-- coolcode:guide -->
-Start with the Alderney ferry timetable to see which date and departure time remained readable with JavaScript off. Compare the Dartmouth archive page with the interactive map, inspect the actual browser evidence and change the assumed line rate to recalculate the transfer estimate.
+Connect a simulated 56K modem and watch a Halifax ferry postcard arrive in strips. Race the same bytes over DSL and fibre, try your own speed or turn on the modem tones. The dated receipts below show which tasks worked with JavaScript off.
 <!-- /coolcode:guide -->
 
 Slow Web follows everyday tasks on selected public pages from Halifax Transit, CoolCode, Chebucto Community Net, Vancouver Community Network, W3C and NPR. Every homepage result can be read with JavaScript off. The optional browser filters and line-rate selector run locally. The first published collection contains two separate observations on 27 November 2026. Seven tasks were in the first pass and eight in the second. This provides a same-day comparison, not a long-term trend.
+
+## Try the dial-up simulator
+
+Open [the modem](https://coolcode.ca/slowweb/#play) and press **Connect**, or tap any speed to replay the page at that rate. Select **Modem sound** for a short synthesized dial and handshake on rates through 56 kb/s. Pause, resume, restart or run the clock at 10×. Each bar shows the fraction that connection could receive by the same simulated time. The clock stops when the selected connection finishes. A custom rate such as 53.2 kb/s can model a particular line. Changing the page size or typing a custom rate resets the clock.
+
+The pixel postcard is original illustrative artwork. Each complete, nonempty receipt in the latest edition supplies an actual measured byte total and links to that dated record. The Dartmouth archive size is the starting example when available. You can also choose a labelled example or type a byte count. All options use the same illustration and an invented rendering order so you can compare speeds directly. Rates are decimal. For example, 102,847 bytes at 56 kb/s takes about 14.7 seconds before overhead. The sound plays over the transfer and adds no setup time. Reduced-motion mode keeps the picture visible while the clock counts.
+
+The controls and generated audio run locally. No modem call is placed. No selected values leave the browser or persist after closing the page. The normal standalone page loads CoolCode's aggregate page counter. The [compact V2 view](https://coolcode.ca/slowweb/?embed=1#play) hides the navigation and receipt table. The shared counter skips embedded frames. With JavaScript disabled the standalone page still provides the dated checks and static estimates.
 
 ## What a receipt measures
 
@@ -37,6 +45,8 @@ Set CHROMIUM_PATH to an existing compatible executable if available. A managed c
 The site publishes a permanent subject profile and a timestamped task receipt under records/ for each observed visit, plus a machine-readable JSON edition and status probe. The site preserves older editions if the current set of tasks changes. The same offline build runs on a source change and after a successful scheduled refresh. A failed test does not deploy new pages.
 
 ## Expand or customize
+
+For simulator presets edit **web/modem-model.mjs**. Add a positive decimal kb/s value and its display name to `presets`. For example sizes edit `simulator()` in **scripts/build.py**. Rebuild and run the tests above. Commit the source and tests to main. The Pages workflow publishes the generated site after checks pass.
 
 Edit **config/subjects.json** to add a reviewed public subject, its stable ID, task, publisher domain, HTTPS URL, notes and concrete success criteria. Each check may supply a CSS selector and a case-insensitive text pattern. A stable short public fact such as a date may opt into show_match; other criteria retain only their labels and pass/fail results. The optional select action identifies a single control and its intended value. Keep captures bounded and the task narrow enough to answer with visible evidence. A newly added task first appears when it has a real observation. To change the collection frequency, change the workflow cron, documented cadence and hub freshness registration together. Retain existing source records.
 

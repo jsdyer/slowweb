@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 182" shape-rendering="crispEdges">
+ <title>A ferry crosses Halifax Harbour beneath a peach sunset</title>
+ <defs>
+  <pattern id="windows" width="9" height="8" patternUnits="userSpaceOnUse"><path fill="#ffda86" d="M2 1h4v4H2z"/></pattern>
+  <pattern id="ripples" width="63" height="14" patternUnits="userSpaceOnUse"><path fill="#5897b0" d="M4 1h20v2H4zm34 5h11v2H38zm-17 5h15v1H21z"/></pattern>
+  <g id="gull" fill="#262143"><path d="M0 0h5v2h3v2h2V2h3V0h5v2h-4v2h-2v2H6V4H4V2H0z"/></g>
+  <g id="pine"><path fill="#172539" d="M0 0h3v7h3v5H5v3h3v5h2v4H5v6H0v-6h-7v-4h2v-5h3v-3h-2V7h4z"/></g>
+ </defs>
+ <path fill="#8273a9" d="M0 0h480v182H0z"/>
+ <path fill="#d7899c" d="M0 21h480v161H0z"/>
+ <path fill="#ffae7e" d="M0 43h480v139H0z"/>
+ <path fill="#ffcf86" d="M0 68h480v114H0z"/>
+ <circle cx="338" cy="65" r="36" fill="#fff4ae"/>
+ <path fill="#ffae7e" d="M280 54h54v3h-54zm67 7h60v3h-60z"/>
+ <path fill="#ffcf86" d="M286 76h111v3H286zm0 8h124v4H286z"/>
+ <path fill="#ffc2aa" d="M0 12h48v4h38v4h22v3H0zm166 15h35v-4h34v4h20v3h32v3H139v-3h27zm231-10h30v-5h53v12H377v-3h20z"/>
+ <path fill="#ee9285" d="M8 50h52v-3h32v3h31v3H8zm374-12h46v3h-46zM204 62h58v2h-58z"/>
+ <use href="#gull" x="120" y="26"/><use href="#gull" x="144" y="15"/><use href="#gull" x="163" y="38"/>
+ <path fill="#93677c" d="M0 74h24v-7h22v5h30v10h29v-6h16v8h68v6h27v4h34v5h34v-5h33v2h36v-7h33v-5h20v-3h38v3h36v27H0z"/>
+ <path fill="#493d63" d="M0 81h29V57h15v24h8V68h19V54h18v23h19V63h8v-4h17v35h12V80h13v6h20v6h15V80h18v17h16v-9h12v11h17v7h99v-9h15V88h14v8h16V84h13v-5h9v5h9v16h49v17H0z"/>
+ <path fill="#28284a" d="M0 65h15v25h27V72h15v17h19V48h8v-6h11v6h8v46h23V74h8v-4h21v30h19V88h13v15h20v-9h13v10h51v8h112v-9h22v-8h51v-8h24v40H0z"/>
+ <path fill="url(#windows)" d="M3 72h10v21H3zm42 7h10v21H45zm34-27h20v44H79zm51 23h20v21h-20zm46 17h9v7h-9zm33 6h10v6h-10z"/>
+ <path fill="#172539" d="M0 100h35V87h8v13h11v-4h9v4h36v4h35v-5h10v5h36v4h51v6H0zM88 29h2v13h-2z"/>
+ <path fill="#386581" d="M0 113h480v69H0z"/><path fill="url(#ripples)" d="M0 113h480v69H0z"/>
+ <path fill="#ffb87c" d="M279 114h107v2H279zm18 5h75v3h-75zm15 5h38v2h-38zm27 4h41v2h-41zm-51 4h38v3h-38zm44 5h24v3h-24zm-16 6h42v2h-42zm18 6h15v3h-15zm-19 7h21v2h-21zm25 6h25v2h-25zm-9 5h18v2h-18zm-11 7h20v3h-20z"/>
+ <path fill="#ba654f" d="M95 116h13v2H95zm16 5h24v2h-24zm-24 5h21v2H87zm365-9h21v2h-21z"/>
+ <!-- Double-ended harbour ferry -->
+ <g transform="translate(148 94)">
+  <path fill="#182644" d="M0 41h121l-7 15H10zM18 25h84v18H18zM33 13h55v12H33zM60 0h2v14h-2zM51 5h19v2H51z"/>
+  <path fill="#fff5d1" d="M14 23h92v4H14zm7 4h78v13H21zm10-14h59v3H31zm5 3h49v7H36zM3 42h115v5H3z"/>
+  <path fill="#1e4567" d="M39 17h8v5h-8zm11 0h8v5h-8zm11 0h8v5h-8zm11 0h10v5H72zM24 29h11v7H24zm14 0h11v7H38zm14 0h11v7H52zm14 0h11v7H66zm14 0h15v7H80z"/>
+  <path fill="#ffc849" d="M5 46h111v4H5zM59 0h4v2h-4z"/>
+  <path fill="#e6ffff" d="M-40 55H8v-2h8v3h91v-3h10v2h10v3H-40zm-19 5h49v2h-49zm85 1h44v2H26z"/>
+ </g>
+ <path fill="#1c233c" d="M0 145h23v5h18v5h15v9h27v8h33v10H0zm380 37v-10h16v-9h20v-6h18v-8h23v-4h23v37z"/>
+ <use href="#pine" transform="translate(6 98) scale(1.8)"/><use href="#pine" transform="translate(25 119) scale(1.2)"/><use href="#pine" x="42" y="132"/>
+ <use href="#pine" transform="translate(471 99) scale(2)"/><use href="#pine" transform="translate(450 110) scale(1.5)"/><use href="#pine" transform="translate(428 129) scale(1.2)"/>
+</svg>

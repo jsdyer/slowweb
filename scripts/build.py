@@ -114,6 +114,21 @@ def write(path,html):
     path.write_text(html,encoding="utf-8")
 
 
+def simulator(root, rows, edition):
+    # Omit partial transfers under the same rule as the comparison table.
+    samples=[]
+    for row in sorted(rows,key=lambda r:r["id"]!="dartmouth-archive"):
+        if estimate(row,56)=="Unavailable" or not row["network"]["encoded_bytes"]:
+            continue
+        n=row["network"]["encoded_bytes"]
+        receipt=f'./records/{row["id"]}/visits/{edition.lower()}/'
+        samples.append(f'<option value="{e(row["id"])}" data-bytes="{n}" data-date="{e(row["observed_at"][:10])}" data-receipt="{receipt}">{e(row["name"])} · {n:,} B</option>')
+    samples.extend(f'<option value="demo-{n}" data-bytes="{n}">{label} example</option>'
+                   for n,label in [(100000,"100 kB"),(1000000,"1 MB"),(5000000,"5 MB")])
+    samples.append('<option value="custom">Enter a byte count</option>')
+    return (root/"web/modem.html").read_text().replace("{{SAMPLES}}","".join(samples))
+
+
 def save_page(out,route,title,description,body,tool,home=False):
     prefix="../"*route.count("/") or "./"
     nav=a(prefix,"Slow Web","brand")+a(prefix+"records/","Browse results")+a(prefix+"#methods","Method")
@@ -121,6 +136,8 @@ def save_page(out,route,title,description,body,tool,home=False):
     if not home:
         head+=f'<link rel="canonical" href="{BASE}{route}"><meta property="og:title" content="{e(title)}"><meta property="og:url" content="{BASE}{route}">'
     script=f'<script src="{prefix}app.mjs" type="module"></script>' if home else ""
+    if home:
+        script+='<link rel="stylesheet" href="./modem.css"><script type="module" src="./modem.mjs"></script>'
     footer=a("https://coolcode.ca/","CoolCode.ca")+" · "+a(tool["source"],"Source and methods")+" · "+a("https://coolcode.ca/report/?tool=slowweb","Report a correction")
     html=f"""<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{head}<link rel="stylesheet" href="{prefix}style.css"><link rel="icon" href="{prefix}favicon.svg">{script}<script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head>
 <body data-tool-id="slowweb"><a class="skip" href="#main">Skip to results</a><header><nav>{nav}</nav></header><main id="main">{body}</main><footer>{footer}</footer></body></html>"""
@@ -143,6 +160,7 @@ def build(root=ROOT):
     with tempfile.TemporaryDirectory(dir=root) as tmp:
         out=Path(tmp)/"site"
         shutil.copytree(root/"web",out)
+        (out/"modem.html").unlink()
         def record(path,title,description,body):
             save_page(out,path,title,description,body,tool)
             ET.SubElement(ET.SubElement(sitemap,"url"),"loc").text=BASE+path
@@ -163,10 +181,13 @@ def build(root=ROOT):
         speed_opts="".join(f'<option value="{v:g}"'+(" selected" if v==56 else "")+f'>{v:g} kb/s</option>' for v in SPEEDS)
         recent_time=pretty_time(recent["checked_at"])
         controls=f'''<div id="controls" hidden><label for="group">Collection</label><select id="group"><option value="">All collections</option>{opts}</select><label for="result">Task outcome</label><select id="result"><option value="">All outcomes</option>{''.join(f'<option value="{k}">{v}</option>' for k,v in OUTCOMES.items())}</select><label for="rate">Assumed line rate</label><select id="rate">{speed_opts}</select></div>'''
-        home=f'''<div class="intro"><h1>Slow Web</h1><p>Can you finish an everyday task with JavaScript off? Read what a browser actually found, then see how long its response bytes would take at a chosen line rate.</p></div>{spotlight}
+        home=f'''<div class="intro"><h1>Slow Web</h1><a href="#results">Jump to JavaScript-off browser checks ↓</a></div>
+<noscript><p>The dial-up simulator needs JavaScript. All browser checks and static transfer estimates are available below.</p></noscript>
+{simulator(root,rows,recent_key)}
+<div id="results"><h2>What works with JavaScript off?</h2><p>Read what a browser actually found, then see how long its response bytes would take at a chosen line rate.</p></div>{spotlight}
 <section><h2>Compare the tasks</h2><p>{len(rows)} pages in the latest check · {e(recent_time)}</p>{controls}<p id="summary" role="status"></p><div class="table-scroll"><table><thead><tr><th>Page and task</th><th>JavaScript off</th><th>Observed bytes</th><th>Estimate at <span id="rate-label">56</span> kb/s</th></tr></thead><tbody>{''.join(cards)}</tbody></table></div><p>{a("./records/","Browse all task histories")} · {a("./data/editions/"+recent_key+".json","Download the latest receipt (JSON)")}</p></section>
 <section id="methods">{METHOD}<p>The scheduled checks run Mondays at 10:17 UTC. {a("./data/status.json","See the last published check")}.</p></section>'''
-        save_page(out,"","Website tasks tested with JavaScript off",tool["description"],home,tool,True)
+        save_page(out,"","Dial-up Internet Simulator and JavaScript-off Website Tests",tool["description"],home,tool,True)
         grouped=defaultdict(list)
         for sid,history in histories.items():
             key,edition,row=history[-1]

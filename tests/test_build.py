@@ -8,7 +8,7 @@ import unittest
 from xml.etree import ElementTree as ET
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
-from build import amount, build, estimate, read_editions
+from build import amount, build, estimate, read_editions, simulator
 
 
 class Records(unittest.TestCase):
@@ -35,6 +35,19 @@ class Records(unittest.TestCase):
             self.assertEqual(json.loads((out/'data/status.json').read_text())['receipt_count'],sum(len(ed['results']) for _,ed in editions))
             for route in expected:
                 self.assertIn(f'<link rel="canonical" href="https://coolcode.ca/slowweb/{route}">',(out/route/'index.html').read_text())
+    def test_simulator_includes_only_complete_nonempty_receipts_and_links_to_edition(self):
+        key, latest = read_editions(ROOT)[-1]
+        row = copy.deepcopy(latest["results"][0])
+        row.update(id="new-task", name="A <new> task", outcome="completed")
+        row["network"].update(all_observed_responses_finished=True, encoded_bytes=7301)
+        markup = simulator(ROOT, [row], key)
+        self.assertIn(f'./records/new-task/visits/{key.lower()}/', markup)
+        self.assertIn('data-bytes="7301"', markup)
+        self.assertIn("A &lt;new&gt; task", markup)
+        row["network"]["all_observed_responses_finished"]=False
+        self.assertNotIn("new-task", simulator(ROOT, [row], key))
+        self.assertIn("demo-100000", simulator(ROOT, [], key))
+
     def test_partial_or_inaccessible_document_has_no_speed_claim(self):
         row={'outcome':'completed','network':{'encoded_bytes':7000,'finished':1,'all_observed_responses_finished':True}}
         self.assertEqual(estimate(row,56),'1.0 s')

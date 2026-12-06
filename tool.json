@@ -1,7 +1,7 @@
 {
   "id": "slowweb",
   "title": "Slow Web",
-  "description": "Compare dated browser checks for everyday tasks with JavaScript off, inspect downloaded response data and estimate transfer time at dial-up speeds.",
+  "description": "Try a dial-up simulator with optional modem sounds. Compare 14.4K, 33.6K, 56K, DSL and fibre using real page sizes from dated browser checks with JavaScript off.",
   "category": "explorers",
   "tags": [
     "low bandwidth",
@@ -9,7 +9,10 @@
     "dial-up",
     "Halifax",
     "community networks",
-    "web performance"
+    "web performance",
+    "dial-up simulator",
+    "56K modem",
+    "fibre"
   ],
   "icon": "activity",
   "url": "/slowweb/",
@@ -40,5 +43,5 @@
     "path": "records/",
     "title": "Website tasks tested with JavaScript off"
   },
-  "task_label": "Find websites that work without JavaScript"
+  "task_label": "Simulate dial-up speeds and find websites that work without JavaScript"
 }
