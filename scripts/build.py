@@ -137,7 +137,7 @@ def save_page(out,route,title,description,body,tool,home=False):
         head+=f'<link rel="canonical" href="{BASE}{route}"><meta property="og:title" content="{e(title)}"><meta property="og:url" content="{BASE}{route}">'
     script=f'<script src="{prefix}app.mjs" type="module"></script>' if home else ""
     if home:
-        script+='<link rel="stylesheet" href="./modem.css"><script type="module" src="./modem.mjs"></script>'
+        script+='<link rel="stylesheet" href="./modem.css?v=2"><script type="module" src="./modem.mjs?v=2"></script>'
     footer=a("https://coolcode.ca/","CoolCode.ca")+" · "+a(tool["source"],"Source and methods")+" · "+a("https://coolcode.ca/report/?tool=slowweb","Report a correction")
     html=f"""<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{head}<link rel="stylesheet" href="{prefix}style.css"><link rel="icon" href="{prefix}favicon.svg">{script}<script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head>
 <body data-tool-id="slowweb"><a class="skip" href="#main">Skip to results</a><header><nav>{nav}</nav></header><main id="main">{body}</main><footer>{footer}</footer></body></html>"""

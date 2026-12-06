@@ -12,9 +12,9 @@
         </div>
         <div class="bar"><progress id="progress" max="1" value="0" aria-label="Simulated transfer"></progress><span id="percent">Ready</span></div>
       </div>
-      <div class="modem" aria-hidden="true">
-        <span>COAST<span>LINK</span> <i>56K</i></span>
-        <div class="lamps"><b>ON</b><b>CD</b><b>RX</b><b>TX</b></div>
+      <div class="modem">
+        <div class="line-display">Simulated connection<strong id="connection" aria-live="polite"></strong></div>
+        <div class="lamps" aria-hidden="true"><b data-light="ready">Ready</b><b data-light="running">Loading</b><b data-light="paused">Paused</b><b data-light="done">Done</b></div>
       </div>
       <div class="ticker"><span id="elapsed">0 s</span><span id="bytes"></span></div>
     </div>
@@ -31,5 +31,5 @@
     <label id="own-size" hidden>Bytes <input type="number" id="custom-size" inputmode="numeric" min="1" max="1000000000000" step="1" value="100000"></label>
     <span id="provenance"></span>
   </div>
-  <p class="fine">The postcard illustrates the selected byte count. Times exclude dialling, network delays and rendering. Optional modem tones are synthesized. <a href="#results" class="full-only">See the browser checks ↓</a><a href="./#play" target="_top" class="embedded-only">Open Slow Web and its sources ↗</a></p>
+  <p class="fine">The postcard illustrates the selected byte count. Times exclude dialling, network delays and rendering. Optional synthesized modem tones play at speeds up to 56 kb/s. The 10× button speeds up playback while the clock shows simulated time. <a href="#results" class="full-only">See the browser checks ↓</a><a href="./#play" target="_top" class="embedded-only">Open Slow Web and its sources ↗</a></p>
 </section>

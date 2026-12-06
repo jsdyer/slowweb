@@ -27,7 +27,7 @@ function pickedSize() {
   return sample.value==='custom' ? size.valueAsNumber : Number(sample.selectedOptions[0].dataset.bytes);
 }
 function state() {
-  play.dataset.phase=phase;
+  play.dataset.phase=$('connect').disabled?'invalid':phase;
   $('connect').textContent={ready:'Connect',running:'Pause',paused:'Resume',done:'Replay'}[phase];
   $('line').textContent=({ready:'Ready',running:'Receiving',paused:'Paused',done:'Page loaded'}[phase])+
     (audioError ? ' · '+audioError : '');
@@ -58,8 +58,14 @@ function reset() {
   stop();
   phase='ready'; seconds=0;
   bytes=pickedSize();
-  const valid=Number.isFinite(rate)&&rate>0&&custom.validity.valid&&
+  const validRate=Number.isFinite(rate)&&rate>0&&custom.validity.valid;
+  const valid=validRate&&
     (sample.value!=='custom'||(size.validity.valid&&Number.isSafeInteger(bytes)&&bytes>0));
+  const preset=presets.find(([speed])=>speed===rate);
+  const name=preset ? preset[1] : 'Custom · '+rate+' kb/s';
+  $('connection').textContent=validRate ? name : 'Check the line rate';
+  $('sound').disabled=!validRate || rate>56;
+  $('sound').parentElement.title=$('sound').disabled ? 'Modem sounds are available up to 56 kb/s.' : 'Play a synthesized dial-up connection sound';
   $('connect').disabled=$('restart').disabled=!valid;
   for (const {speed,button,time} of switches) {
     button.setAttribute('aria-pressed',String(rate===speed));
