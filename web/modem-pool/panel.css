@@ -1,0 +1,31 @@
+#exchange[hidden]{display:none}
+#exchange{display:grid;grid-template-columns:1.08fr 1fr;gap:1.1rem;align-items:start}
+.label,.plate,.key,#display,.bill strong{font-family:ui-monospace,monospace}
+.label{color:#694126;font-weight:bold}
+.rack{padding:clamp(.7rem,2vw,1.3rem);border-radius:12px;background:#242341;color:#faf8ed;box-shadow:inset 0 -6px #121226}
+.plate,.key,.actions,.bill{display:flex;gap:.55rem;flex-wrap:wrap;align-items:center}
+.plate{justify-content:space-between;margin-bottom:1rem}
+.plate strong{letter-spacing:.14em;color:#ffcb87}
+#board>div{display:grid;grid-template-columns:2.2rem repeat(12,1fr);align-items:center;padding:.55rem .45rem;background:#343555;border:1px solid #131525;border-top-color:#626583}
+#board span{font:13px monospace}
+#board i{justify-self:center;width:min(1.7vw,16px);aspect-ratio:1;border:2px solid #b1b4c8;border-radius:50%;background:#15172c}
+#board .lit{background:#78f9c2;border-color:#93ffda;box-shadow:0 0 9px #58f7bd91}
+.key{font-size:.84rem}
+.key span:first-child{color:#78f9c2}
+#display{background:#11172a;padding:1rem;color:#91ffca;border-radius:.4rem}
+#display b{display:block;letter-spacing:.15em;font-size:1.65rem}
+#display.blocked{color:#ffbd79}
+.switches h2{margin:.2rem 0 1rem;font-size:1.65rem}
+.actions button{font:inherit;font-weight:700;color:#25243f;background:#fff;border:1px solid #525471;padding:.55rem .85rem;border-radius:.45rem;min-height:44px;cursor:pointer}
+.actions button:first-child{background:#353368;color:white}
+.actions button:disabled{opacity:.55;cursor:default}
+.actions button:focus-visible,input:focus-visible{outline:3px solid #b24b15;outline-offset:3px}
+.audio,.switches label{display:block;margin:.9rem 0 .3rem}
+.audio input{width:1.1rem;height:1.1rem;vertical-align:middle}
+#number{font-weight:bold}
+#lines{width:100%;accent-color:#353368}
+.bill,#exchange>p{grid-column:1/-1;margin:0}
+.bill{background:#f6e4cc;padding:1rem;border-radius:.65rem;align-items:flex-start}
+.bill div{flex:1 1 12rem}
+.bill strong{display:block;font-size:1.45rem;color:#352642}
+@media(max-width:740px){#exchange{grid-template-columns:minmax(0,1fr)}#board i{width:min(3vw,15px)}#board>div{padding:.32rem .2rem}.plate{margin-bottom:.6rem}.key{margin:.5rem 0}#display{padding:.6rem}}

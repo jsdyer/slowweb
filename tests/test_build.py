@@ -30,6 +30,7 @@ class Records(unittest.TestCase):
             self.assertIn('<link rel="canonical" href="https://coolcode.ca/slowweb/">',(out/'index.html').read_text())
             profiles=(out/'records').rglob('index.html')
             expected={p.parent.relative_to(out).as_posix()+'/' for p in profiles}
+            expected.add("modem-pool/")
             self.assertEqual(expected,{node.text.removeprefix('https://coolcode.ca/slowweb/') for node in ET.parse(out/'sitemap.xml').findall('.//{*}loc')})
             self.assertIn('records/another-source/',expected)
             self.assertIn('&lt;punctuation&gt;',(out/'records/another-source/index.html').read_text())

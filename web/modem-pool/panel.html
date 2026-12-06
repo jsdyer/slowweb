@@ -1,0 +1,35 @@
+<p class="label">Halifax · Community internet history</p>
+<h1>Why did dial-up give you a busy signal?</h1>
+<p class="lead">Run the other end of the phone call. Every caller needs a free modem and phone line. Halifax’s Chebucto Community Net once listed 72 lines and asked sponsors for $60 a month per line. What happens when caller 73 dials in?</p>
+<section id="exchange" hidden aria-label="Modem pool simulator">
+<div class="rack">
+<div class="plate"><strong>CHEBUCTO</strong><span>Simulated dial-in rack</span></div>
+<div id="board" aria-hidden="true"></div>
+<p class="key"><span>● Connected</span><span>○ Free</span> · One light per line</p>
+<div id="display" role="status" aria-atomic="true"><b id="signal"></b><span id="message"></span></div>
+</div>
+<div class="switches">
+<h2>Take the next call</h2>
+<div class="actions"><button id="dial">Dial in</button><button id="drop">Hang up one</button><button id="retry">Redial busy callers</button></div>
+<label class="audio"><input type="checkbox" id="sound"> Play a short busy tone</label>
+<p id="counts"></p>
+<h2>Change the network</h2>
+<div class="actions"><button id="add">Add a line</button><button id="rush">10 callers dial</button><button id="reset">Reset to 72</button></div>
+<label for="lines">Installed lines <output id="number" for="lines"></output></label>
+<input type="range" id="lines" min="1" max="144" value="72">
+<small>Removing occupied lines disconnects those callers. They can redial.</small>
+</div>
+<div class="bill"><div>Monthly sponsorship<strong id="month"></strong></div><div>Over one year<strong id="year"></strong></div><div>To serve everyone now<strong id="extra"></strong></div></div>
+<p><a id="share">Link to this setup</a> · <a href="../#play">Try the caller’s side on a simulated modem</a></p>
+</section>
+<noscript>Enable JavaScript to take calls and change the number of lines. The worked example below uses the original campaign figures.</noscript>
+<h2>What would 72 dial-up lines cost?</h2>
+<p>At the campaign’s rate, sponsoring all 72 lines would take <strong>$4,320 a month</strong>, or <strong>$51,840 over twelve months</strong>. One more line adds $720 a year and room for one more simultaneous call. A faster modem can finish a download sooner, but it still occupies a line until the caller disconnects.</p>
+<p>Chebucto said callers saw the sponsor’s name and a short message when they connected. The contribution covered a modem, line rental and part of the connection costs. The network also paid for equipment, support and an upstream internet link.</p>
+<h2>Could a network make room without buying lines?</h2>
+<p>In December 1995, Chebucto’s board discussed adjusting session limits as modems filled up. On a quiet night, callers could stay longer. At a busy time they might have to disconnect after their guaranteed time. That was a proposal. Try the same trade-off above by hanging up one call, then redialling.</p>
+<p>This model starts with all lines occupied. Busy callers are people you can try again, with no automatic queue or timeouts. The rack layout and calls are illustrative. No call leaves your browser.</p>
+<h2>Historical sources</h2>
+<p>The undated <a href="https://www.chebucto.ns.ca/Chebucto/FundRaising/fr_modemphone.html">modem sponsorship campaign</a> supplies the line count and monthly rate. The <a href="https://www.chebucto.ns.ca/Chebucto/Member/Use.html">membership expenses page</a> also gives $60 per line. The <a href="https://chebucto.ns.ca/Newsletter/199512/nl_board.html">December 1995 board notes</a> discuss a different sponsorship price and the session proposal. We keep those prices separate.</p>
+<p>Reviewed 6 December 2026. All amounts are historical Canadian dollars. The annual figure assumes twelve monthly contributions at the same rate. Actual revenue, today’s costs and the current number of lines cannot be inferred from this example.</p>
+<p><a href="https://coolcode.ca/connections/company-costs/">Try more questions about what organizations pay</a></p>

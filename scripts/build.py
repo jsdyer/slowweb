@@ -141,6 +141,9 @@ def save_page(out,route,title,description,body,tool,home=False):
     if not home:
         head+=f'<link rel="canonical" href="{BASE}{route}"><meta property="og:title" content="{e(title)}"><meta property="og:url" content="{BASE}{route}">'
     script=f'<script src="{prefix}app.mjs" type="module"></script>' if home else ""
+    if route=="modem-pool/":
+        script='<link rel="stylesheet" href="./panel.css"><script type="module" src="./panel.mjs"></script>'
+        head+=f'<meta property="og:description" content="{e(description)}"><meta property="og:type" content="website">'
     if home:
         script+='<link rel="stylesheet" href="./modem.css?v=3"><script type="module" src="./modem.mjs?v=3"></script>'
     footer=a("https://coolcode.ca/","CoolCode.ca")+" · "+a(tool["source"],"Source and methods")+" · "+a("https://coolcode.ca/report/?tool=slowweb","Report a correction")
@@ -169,6 +172,10 @@ def build(root=ROOT):
         def record(path,title,description,body):
             save_page(out,path,title,description,body,tool)
             ET.SubElement(ET.SubElement(sitemap,"url"),"loc").text=BASE+path
+        panel=out/"modem-pool/panel.html"
+        record("modem-pool/","Why dial-up got busy signals and what 72 lines cost",
+               "Run a Halifax dial-up modem pool. Take caller 73, hear a busy signal, add lines and explore Chebucto Community Net’s historical sponsorship costs.",panel.read_text())
+        panel.unlink()
         cards=[]
         for row in rows:
             sid=row["id"]
@@ -186,7 +193,7 @@ def build(root=ROOT):
         speed_opts="".join(f'<option value="{v:g}"'+(" selected" if v==56 else "")+f'>{v:g} kb/s</option>' for v in SPEEDS)
         recent_time=pretty_time(recent["checked_at"])
         controls=f'''<div id="controls" hidden><label for="group">Collection</label><select id="group"><option value="">All collections</option>{opts}</select><label for="result">Task outcome</label><select id="result"><option value="">All outcomes</option>{''.join(f'<option value="{k}">{v}</option>' for k,v in OUTCOMES.items())}</select><label for="rate">Assumed line rate</label><select id="rate">{speed_opts}</select></div>'''
-        home=f'''<div class="intro"><h1>Slow Web</h1><a href="#results">Jump to JavaScript-off browser checks ↓</a></div>
+        home=f'''<div class="intro"><h1>Slow Web</h1><a href="./modem-pool/">Run a 72-line dial-up network</a> · <a href="#results">Jump to JavaScript-off browser checks ↓</a></div>
 <noscript><p>The dial-up simulator needs JavaScript. All browser checks and static transfer estimates are available below.</p></noscript>
 {simulator(root,rows,recent_key,out)}
 <div id="results"><h2>What works with JavaScript off?</h2><p>Read what a browser actually found, then see how long its response bytes would take at a chosen line rate.</p></div>{spotlight}
@@ -199,6 +206,7 @@ def build(root=ROOT):
             subject=subjects.get(sid,{})
             grouped[subject.get("group","Previous subjects")].append((sid,row))
             linkback=a("../../","Compare all tasks")+" · "+a("../","Result directory")
+            linkback+=" · "+a("../../modem-pool/","Run the modem pool")
             detail="<p>"+e(subject["note"])+"</p>" if subject.get("note") else ""
             links=""
             if sid=="alderney-ferry":

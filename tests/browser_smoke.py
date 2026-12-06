@@ -16,6 +16,24 @@ class QuietHandler(SimpleHTTPRequestHandler):
         pass
 
 
+def check_pool(page,url):
+    page.goto(url)
+    page.get_by_role('link',name='Run a 72-line dial-up network').click()
+    page.wait_for_selector('#exchange')
+    assert page.locator('#board .lit').count()==72
+    page.click('#dial')
+    assert page.inner_text('#signal')=='BUSY'
+    assert '$60' in page.inner_text('#extra')
+    page.click('#add')
+    page.goto(page.locator('#share').get_attribute('href'))
+    page.reload()
+    page.click('#retry')
+    assert page.locator('#board .lit').count()==73
+    assert page.inner_text('#month')=='$4,380'
+    page.click('#reset')
+    assert page.inner_text('#year')=='$51,840'
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+
 def main():
     shots=ROOT/"browser-checks"
     shots.mkdir(exist_ok=True)
@@ -54,7 +72,7 @@ def main():
                 page.set_viewport_size({"width":390,"height":844})
                 page.goto(url)
                 expect(page.locator(".spot")).to_be_visible()
-                page.locator('.intro a').click()
+                page.locator('.intro a[href*=results]').click()
                 box=page.get_by_role("link",name="Read the browser receipt").bounding_box()
                 assert box and box["y"]>=0 and box["y"]+box["height"]<844
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
@@ -157,6 +175,7 @@ def main():
                 expect(sim.locator("#sound")).to_be_enabled()
                 expect(sim.locator("#play")).to_have_attribute("data-phase","running")
                 assert sim.locator(".scene img").evaluate("img=>img.style.clipPath==='none'")
+                check_pool(sim,url)
                 sim.close()
                 static=browser.new_page(java_script_enabled=False,viewport={"width":390,"height":844})
                 static.goto(url)

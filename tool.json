@@ -1,7 +1,7 @@
 {
   "id": "slowweb",
   "title": "Slow Web",
-  "description": "Load illustrated postcards from every Canadian province and territory over simulated dial-up, DSL or fibre. Try modem sounds and measured website sizes.",
+  "description": "Load illustrated postcards from every Canadian province and territory over simulated dial-up, DSL or fibre. Run a Halifax modem pool and see what dial-up lines cost.",
   "category": "explorers",
   "tags": [
     "low bandwidth",
@@ -14,6 +14,9 @@
     "web performance",
     "dial-up simulator",
     "56K modem",
+    "Chebucto Community Net",
+    "busy signal",
+    "modem pool",
     "fibre"
   ],
   "icon": "activity",
@@ -43,7 +46,8 @@
   },
   "result_directory": {
     "path": "records/",
-    "title": "Website tasks tested with JavaScript off"
+    "title": "Website tasks tested with JavaScript off",
+    "additional_paths": ["modem-pool/"]
   },
   "task_label": "Simulate dial-up speeds and find websites that work without JavaScript"
 }

@@ -3,10 +3,14 @@
 [Open Slow Web](https://coolcode.ca/slowweb/) · [Browse the dated task records](https://coolcode.ca/slowweb/records/)
 
 <!-- coolcode:guide -->
-Connect a simulated 56K modem and watch the northern lights arrive in strips. Shuffle through illustrated postcards from every province and territory. Race the same bytes over DSL and fibre, try your own speed or turn on the modem tones. The dated receipts below show which tasks worked with JavaScript off.
+Run a 72-line Halifax modem pool, take caller 73 and try adding a sponsored line. Connect a simulated 56K modem and watch the northern lights arrive in strips. Shuffle through illustrated postcards from every province and territory. Race the same bytes over DSL and fibre, try your own speed or turn on the modem tones. The dated receipts below show which tasks worked with JavaScript off.
 <!-- /coolcode:guide -->
 
 Slow Web follows everyday tasks on selected public pages from Halifax Transit, CoolCode, Chebucto Community Net, Vancouver Community Network, W3C and NPR. Every homepage result can be read with JavaScript off. The optional browser filters and line-rate selector run locally. The first published collection contains two separate observations on 27 November 2026. Seven tasks were in the first pass and eight in the second. This provides a same-day comparison, not a long-term trend.
+
+## Run the modem pool
+
+[Take caller 73](https://coolcode.ca/slowweb/modem-pool/). The separate operator view uses Chebucto’s undated historical campaign. Its 72 lines and CAD 60 per month sponsorship are a fixed historical example, independent of the weekly browser measurements. Review the linked original materials before changing the assumptions in web/modem-pool/model.mjs and panel.html. Update examples, unit and browser tests together. Keep the separate December 1995 proposal distinct. Busy callers require manual redial in the model. The optional tone is synthesized locally. Shared links encode only line and caller counts.
 
 ## Try the dial-up simulator
 
