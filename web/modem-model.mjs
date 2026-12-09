@@ -18,3 +18,14 @@ export function clock(seconds) {
 export function advance(seconds, milliseconds, scale, limit) {
   return Math.min(limit, seconds + Math.max(0,milliseconds)*scale/1000);
 }
+
+export const examples = [['Text page',32,'kB'],['Photo',4,'MB'],['Song',7,'MB'],['Disc image',700,'MiB'],['System download',5,'GB']];
+export function fileBytes(size,unit){
+  const factor=new Map([['B',1],['kB',1e3],['MB',1e6],['GB',1e9],['MiB',2**20],['GiB',2**30]]).get(unit);
+  const bytes=Math.round(Number(size)*factor);
+  return Number.isSafeInteger(bytes)&&bytes>=1&&bytes<=1e12 ? bytes : null;
+}
+export function transfer(bytes,speed,minutes){
+  const capacity=Math.floor(speed*1000*minutes*60/8);
+  return {capacity,remaining:Math.max(0,bytes-capacity),fraction:Math.min(1,capacity/bytes),seconds:duration(bytes,speed)};
+}

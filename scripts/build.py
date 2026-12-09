@@ -145,7 +145,7 @@ def save_page(out,route,title,description,body,tool,home=False):
         script='<link rel="stylesheet" href="./panel.css"><script type="module" src="./panel.mjs"></script>'
         head+=f'<meta property="og:description" content="{e(description)}"><meta property="og:type" content="website">'
     if home:
-        script+='<link rel="stylesheet" href="./modem.css?v=3"><script type="module" src="./modem.mjs?v=3"></script>'
+        script+='<link rel="stylesheet" href="./modem.css?v=4"><script type="module" src="./modem.mjs?v=4"></script>'
     footer=a("https://coolcode.ca/","CoolCode.ca")+" · "+a(tool["source"],"Source and methods")+" · "+a("https://coolcode.ca/report/?tool=slowweb","Report a correction")
     html=f"""<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{head}<link rel="stylesheet" href="{prefix}style.css"><link rel="icon" href="{prefix}favicon.svg">{script}<script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head>
 <body data-tool-id="slowweb"><a class="skip" href="#main">Skip to results</a><header><nav>{nav}</nav></header><main id="main">{body}</main><footer>{footer}</footer></body></html>"""
@@ -193,7 +193,7 @@ def build(root=ROOT):
         speed_opts="".join(f'<option value="{v:g}"'+(" selected" if v==56 else "")+f'>{v:g} kb/s</option>' for v in SPEEDS)
         recent_time=pretty_time(recent["checked_at"])
         controls=f'''<div id="controls" hidden><label for="group">Collection</label><select id="group"><option value="">All collections</option>{opts}</select><label for="result">Task outcome</label><select id="result"><option value="">All outcomes</option>{''.join(f'<option value="{k}">{v}</option>' for k,v in OUTCOMES.items())}</select><label for="rate">Assumed line rate</label><select id="rate">{speed_opts}</select></div>'''
-        home=f'''<div class="intro"><h1>Slow Web</h1><a href="./modem-pool/">Run a 72-line dial-up network</a> · <a href="#results">Jump to JavaScript-off browser checks ↓</a></div>
+        home=f'''<div class="intro"><h1>Slow Web</h1><a href="#transfer">Race a file against dial-up</a> · <a href="./modem-pool/">Run a 72-line dial-up network</a> · <a href="#results">Jump to JavaScript-off browser checks ↓</a></div>
 <noscript><p>The dial-up simulator needs JavaScript. All browser checks and static transfer estimates are available below.</p></noscript>
 {simulator(root,rows,recent_key,out)}
 <div id="results"><h2>What works with JavaScript off?</h2><p>Read what a browser actually found, then see how long its response bytes would take at a chosen line rate.</p></div>{spotlight}

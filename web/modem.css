@@ -107,3 +107,4 @@
  #provenance{font-size:.76rem}
  .picker #shuffle{min-height:36px;font-size:.9rem}
 }
+#transfer{padding:1rem;border:2px solid #31636b;background:#f0f9f6;color:#122f39;margin:1rem 0;border-radius:10px}#transfer a{color:#104c69}#transfer .file-inputs,#transfer .file-presets{display:flex;gap:.65rem;flex-wrap:wrap;margin:.75rem 0}#transfer label{display:grid;min-width:0;flex:1 1 8rem}#transfer :is(input,select,button){min-width:0;max-width:100%;min-height:44px;font:inherit;padding:.35rem}#race>div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem .8rem;padding:.48rem}#race .mine{background:#ffe5a2}#race progress{width:100%;height:.8rem;accent-color:#166780}#fit{font-weight:bold}

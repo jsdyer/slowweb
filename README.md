@@ -3,6 +3,7 @@
 [Open Slow Web](https://coolcode.ca/slowweb/) · [Browse the dated task records](https://coolcode.ca/slowweb/records/)
 
 <!-- coolcode:guide -->
+Try What fits in ten minutes? A 4 MB photo comes close at 53.2 kb/s. Change the time, choose another size or send your example to the simulated modem.
 Run a 72-line Halifax modem pool, take caller 73 and try adding a sponsored line. Connect a simulated 56K modem and watch the northern lights arrive in strips. Shuffle through illustrated postcards from every province and territory. Race the same bytes over DSL and fibre, try your own speed or turn on the modem tones. The dated receipts below show which tasks worked with JavaScript off.
 <!-- /coolcode:guide -->
 
@@ -51,6 +52,8 @@ Set CHROMIUM_PATH to an existing compatible executable if available. A managed c
 The site publishes a permanent subject profile and a timestamped task receipt under records/ for each observed visit, plus a machine-readable JSON edition and status probe. The site preserves older editions if the current set of tasks changes. The same offline build runs on a source change and after a successful scheduled refresh. A failed test does not deploy new pages.
 
 ## Expand or customize
+
+For the [file race](https://coolcode.ca/slowweb/#transfer), edit examples in web/modem-model.mjs. Each entry has a label, positive size and supported unit. The link includes only size, unit, line rate and minutes. Calculations stay in the browser. The comparison uses decimal network rates and rounds capacity down to whole bytes. Rebuild and test with the same steps below.
 
 To add a postcard, save a self-contained 480 × 182 SVG in **web/cards/**. Append a row to **config/postcards.json** with a unique slug, place, region, artwork path relative to web, alternative text and greeting. The first entry opens by default. The build writes a standalone page, counts its HTML and SVG bytes and fills the picker. For a new measured task, optionally add a themed illustration to **web/page-art.mjs**. Other tasks get a generic web icon with their own task title.
 

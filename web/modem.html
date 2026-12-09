@@ -36,5 +36,18 @@
     </div>
   </div>
   <p class="full-only"><a href="./modem-pool/">What if every modem is busy? Take the next call in Halifax →</a></p>
+<section class="full-only" id="transfer">
+<h2>What fits in ten minutes?</h2>
+<p>Try sending a 4 MB photo over a 53.2 kb/s dial-up connection. Give it another minute, or try a whole disc image. No file leaves your computer.</p>
+<div class="file-presets"></div>
+<div class="file-inputs"><label>Size<input id="amount" type="number" min="0.000001" step="any" value="4"></label>
+<label>Unit<select id="units"><option>B</option><option>kB</option><option selected>MB</option><option>GB</option><option>MiB</option><option>GiB</option></select></label>
+<label>Your rate (kb/s)<input id="my-line" type="number" min="0.1" max="100000000" step="any" value="53.2"></label>
+<label>Minutes available<input id="minutes" type="number" min="0.01" max="525600" step="any" value="10"></label></div>
+<p id="fit" role="status"></p><div id="race"></div>
+<p><button id="simulate" type="button">Try this size in the modem above</button> <a id="race-link">Link to this race</a></p>
+<small>The bars show the fraction of one file that could arrive in the available time. Estimates assume a constant line rate and omit overhead, compression and connection setup. The examples are illustrative file sizes. MB and GB use powers of 1,000. MiB and GiB use powers of 1,024.</small>
+<p><a href="/datadrawer/?q=internet">Explore internet history in Data Drawer</a></p>
+</section>
   <p class="fine">Postcards use the sizes of their HTML and artwork before compression. Measured examples borrow a real page’s byte count and show an illustration. The loading order is simulated. Times exclude dialling, network delays and rendering. Optional synthesized modem tones play at speeds up to 56 kb/s. The 10× button speeds up playback while the clock shows simulated time. <a href="#results" class="full-only">See the browser checks ↓</a><a href="./#play" target="_top" class="embedded-only">Open Slow Web and its sources ↗</a></p>
 </section>
