@@ -190,6 +190,7 @@ def main():
                 expect(sim.locator('#custom-rate')).to_have_value('100000')
                 expect(sim.locator('#custom-size')).to_have_value('1000000000')
                 expect(sim.locator('#line-time')).to_contain_text('1 min 20 s')
+                expect(sim.locator('#fit')).to_contain_text('750,000,000 bytes in 1 minute.')
                 expect(sim.locator('#play')).to_have_attribute('data-phase','ready')
                 assert sim.url.endswith('#transfer')
                 sim.fill('#my-line','53.2')

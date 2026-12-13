@@ -93,12 +93,10 @@ export function race(simulate) {
       "At " +
       fmt(speed) +
       " kb/s you can move " +
-      fmt(t.capacity) +
-      " bytes in " +
-      minutes +
-      " minutes. " +
+      fmt(t.capacity) + (t.capacity === 1 ? " byte in " : " bytes in ") +
+      fmt(minutes) + (minutes === 1 ? " minute. " : " minutes. ") +
       (t.remaining
-        ? fmt(t.remaining) + " bytes would still be waiting."
+        ? fmt(t.remaining) + (t.remaining === 1 ? " byte" : " bytes") + " would still be waiting."
         : "That fits " +
           fmt(Math.floor(t.capacity / bytes)) +
           " whole " +
