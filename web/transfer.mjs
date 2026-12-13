@@ -1,3 +1,4 @@
+import {speedLink} from './speed-link.mjs';
 import {
   examples,
   fileBytes,
@@ -6,7 +7,7 @@ import {
   clock,
 } from "./modem-model.mjs";
 const $ = (id) => document.getElementById(id);
-const fmt = (n) => n.toLocaleString("en-CA");
+const fmt = (n) => n.toLocaleString("en-CA", {maximumFractionDigits: 6});
 const el = (t, s) => {
   const e = document.createElement(t);
   if (s != null) e.textContent = s;
@@ -18,6 +19,41 @@ export function race(simulate) {
   for (const id of ids) {
     if (q.has(id)) $(id).value = q.get(id);
     $(id).addEventListener("input", render);
+  }
+  let imported;
+  const defaultHelp = $('transfer-help').textContent;
+  function receive() {
+    const link = speedLink(location.hash);
+    const shared = location.hash.startsWith('#transfer?');
+    if (!link && !shared) return false;
+    const settings = shared ? new URLSearchParams(location.hash.slice('#transfer?'.length)) : null;
+    history.replaceState(history.state, '', '#transfer');
+    imported = link;
+    $('transfer-help').textContent = defaultHelp;
+    if (shared) {
+      for (const id of ids) $(id).value = settings.get(id) || '';
+    } else if (link.invalid) {
+      $('my-line').value = '';
+      $('transfer-help').textContent = 'That rate link is invalid. Enter a line rate in kb/s.';
+    } else {
+      $('amount').value = 1;
+      $('units').value = 'GB';
+      $('minutes').value = 1;
+      $('my-line').value = link.kbps;
+      $('transfer-help').textContent = 'Starting ' + link.direction + ' rate · ' +
+        fmt(link.mbps) + ' Mbps = ' + fmt(link.kbps) +
+        ' kb/s. Try a different size or replay the file in the modem. No real file is sent.';
+      $('restore-speed').onclick = () => {
+        $('my-line').value = link.kbps;
+        render();
+      };
+      // Preload the modem without automatically playing sound or animation.
+      simulate(fileBytes(1, 'GB'), link.kbps, false);
+    }
+    render();
+    $('transfer').focus({preventScroll: true});
+    $('transfer').scrollIntoView({block:'start'});
+    return true;
   }
   for (const [label, n, u] of examples) {
     const b = el("button", label + " · " + n + " " + u);
@@ -38,6 +74,8 @@ export function race(simulate) {
       speed > 0 &&
       minutes > 0 &&
       ids.every((id) => $(id).validity.valid);
+    $('restore-speed').hidden = !imported?.kbps || imported.kbps === speed;
+    $('line-time').textContent = '';
     $("simulate").disabled = !valid;
     $("race-link").hidden = !valid;
     $("race").replaceChildren();
@@ -47,6 +85,10 @@ export function race(simulate) {
       return;
     }
     const t = transfer(bytes, speed, minutes);
+    const modem = transfer(bytes, 56, minutes);
+    $('line-time').textContent = fmt(+$('amount').value) + ' ' + $('units').value +
+      ' at ' + fmt(speed / 1000) + ' Mbps · ' + clock(t.seconds) +
+      '. On a 56K modem · ' + clock(modem.seconds) + '.';
     $("fit").textContent =
       "At " +
       fmt(speed) +
@@ -89,10 +131,12 @@ export function race(simulate) {
     }
     const u = new URL(location.href);
     u.search = "";
-    for (const id of ids) u.searchParams.set(id, $(id).value);
-    u.hash = "transfer";
+    const share = new URLSearchParams();
+    for (const id of ids) share.set(id, $(id).value);
+    u.hash = 'transfer?' + share;
     $("race-link").href = u;
-    $("simulate").onclick = () => simulate(bytes, speed);
+    $("simulate").onclick = () => simulate(bytes, speed, true);
   }
-  render();
+  if (!receive()) render();
+  window.addEventListener('hashchange', receive);
 }

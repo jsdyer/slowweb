@@ -3,11 +3,17 @@
 [Open Slow Web](https://coolcode.ca/slowweb/) · [Browse the dated task records](https://coolcode.ca/slowweb/records/)
 
 <!-- coolcode:guide -->
-Try What fits in ten minutes? A 4 MB photo comes close at 53.2 kb/s. Change the time, choose another size or send your example to the simulated modem.
+Bring a rate from Last-Mile Percentile and replay a transfer against dial-up. At 100 Mbps, a 1 GB file takes 80 seconds. Try the same file on a 56K modem, or change its size and the time available.
 Run a 72-line Halifax modem pool, take caller 73 and try adding a sponsored line. Connect a simulated 56K modem and watch the northern lights arrive in strips. Shuffle through illustrated postcards from every province and territory. Race the same bytes over DSL and fibre, try your own speed or turn on the modem tones. The dated receipts below show which tasks worked with JavaScript off.
 <!-- /coolcode:guide -->
 
 Slow Web follows everyday tasks on selected public pages from Halifax Transit, CoolCode, Chebucto Community Net, Vancouver Community Network, W3C and NPR. Every homepage result can be read with JavaScript off. The optional browser filters and line-rate selector run locally. The first published collection contains two separate observations on 27 November 2026. Seven tasks were in the first pass and eight in the second. This provides a same-day comparison, not a long-term trend.
+
+## Use a measured rate
+
+Start with [Last-Mile Percentile](https://coolcode.ca/lastmilepercentile/) or [try a 100 Mbps download](https://coolcode.ca/slowweb/#download-mbps=100). A single fragment such as `#upload-mbps=20` sets the modem and file race. Mbps × 1,000 gives kb/s. The opening example uses 1 decimal GB and a minute to show how much arrives before the deadline. Choose another example or edit the size and press **Replay this transfer** to play that size at the chosen rate. Switch to a modem preset to compare, or try a postcard.
+
+The rate link accepts 0.0001 through 100,000 Mbps and up to six decimal places. It is replaced by `#transfer` when read. New **Link to this race** URLs keep the file settings in the fragment too. The browser omits fragments from web requests, but the rate is visible to anyone you share the link with. Older query-based links still load. This is a simulation at steady throughput, with no speed test or real file transfer.
 
 ## Run the modem pool
 

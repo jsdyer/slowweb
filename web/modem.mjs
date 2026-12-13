@@ -177,9 +177,13 @@ play.hidden=false;
 if (!embedded && location.hash==='#play' && !window.scrollY) play.scrollIntoView();
 
 if(!embedded) import('./transfer.mjs').then(({race})=>{
-  race((n,speed)=>{
+  race((n,speed,animate)=>{
     sample.value='custom';size.value=n;custom.value=speed;readRate();source();
-    $('connect').focus();$('play').scrollIntoView({block:'start'});
+    if (animate) {
+      $('connect').focus({preventScroll:true});
+      $('play').scrollIntoView({block:'start'});
+      run(true);
+    }
   });
   if(location.hash==='#transfer')$('transfer').scrollIntoView();
 });
