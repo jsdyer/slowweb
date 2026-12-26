@@ -194,6 +194,10 @@ def build(root=ROOT):
         recent_time=pretty_time(recent["checked_at"])
         controls=f'''<div id="controls" hidden><label for="group">Collection</label><select id="group"><option value="">All collections</option>{opts}</select><label for="result">Task outcome</label><select id="result"><option value="">All outcomes</option>{''.join(f'<option value="{k}">{v}</option>' for k,v in OUTCOMES.items())}</select><label for="rate">Assumed line rate</label><select id="rate">{speed_opts}</select></div>'''
         home=f'''<div class="intro"><h1>Slow Web</h1><a href="#transfer">Race a file against dial-up</a> · <a href="./modem-pool/">Run a 72-line dial-up network</a> · <a href="#results">Jump to JavaScript-off browser checks ↓</a></div>
+<div class="old-web-links" role="navigation" aria-label="Internet history" style="display:flex;flex-wrap:wrap;gap:.35rem 1rem;margin:.6rem 0 .85rem;font-size:.9rem;font-weight:700;line-height:1.5">
+  <a href="https://coolcode.ca/topics/what-happened-to-old-websites/">Old Web Explorer</a>
+  <a href="https://coolcode.ca/topics/what-happened-to-old-websites/#evening=1999">Spend an evening in 1999 <span aria-hidden="true">→</span></a>
+</div>
 <noscript><p>The dial-up simulator needs JavaScript. All browser checks and static transfer estimates are available below.</p></noscript>
 {simulator(root,rows,recent_key,out)}
 <div id="results"><h2>What works with JavaScript off?</h2><p>Read what a browser actually found, then see how long its response bytes would take at a chosen line rate.</p></div>{spotlight}
