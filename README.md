@@ -3,6 +3,8 @@
 [Open Slow Web](https://coolcode.ca/slowweb/) · [Browse the dated task records](https://coolcode.ca/slowweb/records/)
 
 <!-- coolcode:guide -->
+Pocket FreeNet fits a Halifax weather report, four ferries, an RPM single and a fictional library swap in 500 bytes. Switch to HTML and see the cost of the links.
+
 Bring a rate from Last-Mile Percentile and replay a transfer against dial-up. At 100 Mbps, a 1 GB file takes 80 seconds. Try the same file on a 56K modem, or change its size and the time available.
 Run a 72-line Halifax modem pool, take caller 73 and try adding a sponsored line. Connect a simulated 56K modem and watch the northern lights arrive in strips. Shuffle through illustrated postcards from every province and territory. Race the same bytes over DSL and fibre, try your own speed or turn on the modem tones. The dated receipts below show which tasks worked with JavaScript off.
 <!-- /coolcode:guide -->
@@ -14,6 +16,16 @@ Slow Web follows everyday tasks on selected public pages from Halifax Transit, C
 Start with [Last-Mile Percentile](https://coolcode.ca/lastmilepercentile/) or [try a 100 Mbps download](https://coolcode.ca/slowweb/#download-mbps=100). A single fragment such as `#upload-mbps=20` sets the modem and file race. Mbps × 1,000 gives kb/s. The opening example uses 1 decimal GB and a minute to show how much arrives before the deadline. Choose another example or edit the size and press **Replay this transfer** to play that size at the chosen rate. Switch to a modem preset to compare, or try a postcard.
 
 The rate link accepts 0.0001 through 100,000 Mbps and up to six decimal places. It is replaced by `#transfer` when read. New **Link to this race** URLs keep the file settings in the fragment too. The browser omits fragments from web requests, but the rate is visible to anyone you share the link with. Older query-based links still load. This is a simulation at steady throughput, with no speed test or real file transfer.
+
+## [Pocket FreeNet](https://coolcode.ca/slowweb/pocket-freenet/)
+
+Open the independent December 14, 2026 edition. The Halifax board starts at 07:30 Atlantic. Change the departure time, switch to Dartmouth, or replace the title, weather and board. Personal text stays in memory until you save the file. File sizes are UTF-8 bytes including markup. At 14.4 kbps the sample takes 500 × 8 / 14,400 = 0.28 seconds before network overhead. Send the actual file size to the Slow Web race or [serve the offline copy with Python](line/README.md). The sample note is fictional.
+
+To rebuild or add a town, edit the cities and date in scripts/pocket-edition.mjs. For each station, save its [ECCC daily records](https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=8202251&datetime=2026-12-14%2F2026-12-14&limit=500) as an array of feature properties in a file named for the station ID with a .json suffix. Keep the observations and retrieval date together. Contains information licensed under the [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada).
+
+Use [Halifax Next at 3de64d8](https://github.com/jsdyer/halifaxnext/tree/3de64d830949fbe100d513c7a770fef80d03fd76) for this schedule and [Decade Box at a146ff0](https://github.com/jsdyer/decadebox/tree/a146ff0c0812c587002342e615c31b8a0e1d13b4) for the RPM credits. The service-day calendar and origin sequence supply the ferry timetable. Data under the [Halifax Open Data Licence](https://data-hrm.hub.arcgis.com/pages/open-data-licence). Chart credits adapted from [Wikipedia contributors](https://en.wikipedia.org/wiki/List_of_number-one_singles_of_1995_(Canada)) under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Run `node scripts/pocket-edition.mjs /path/to/observations ../halifaxnext ../decadebox web/pocket-freenet/issue-YYYY-MM-DD.json` with a new output filename. Preserve earlier issues. Update the active filename in app.mjs, the dated labels and tests. Regenerate issue.html using buildIssue(data, opening(data)).html from editor.mjs. The static file equality test checks this before publication. Follow the normal offline build, test and Pages procedure below. This is a dated edition, independent of the recurring website checks.
 
 ## Run the modem pool
 

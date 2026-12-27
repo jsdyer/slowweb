@@ -172,6 +172,7 @@ def build(root=ROOT):
         def record(path,title,description,body):
             save_page(out,path,title,description,body,tool)
             ET.SubElement(ET.SubElement(sitemap,"url"),"loc").text=BASE+path
+        ET.SubElement(ET.SubElement(sitemap,"url"),"loc").text=BASE+"pocket-freenet/"
         panel=out/"modem-pool/panel.html"
         record("modem-pool/","Why dial-up got busy signals and what 72 lines cost",
                "Run a Halifax dial-up modem pool. Take caller 73, hear a busy signal, add lines and explore Chebucto Community Net’s historical sponsorship costs.",panel.read_text())
@@ -193,7 +194,7 @@ def build(root=ROOT):
         speed_opts="".join(f'<option value="{v:g}"'+(" selected" if v==56 else "")+f'>{v:g} kb/s</option>' for v in SPEEDS)
         recent_time=pretty_time(recent["checked_at"])
         controls=f'''<div id="controls" hidden><label for="group">Collection</label><select id="group"><option value="">All collections</option>{opts}</select><label for="result">Task outcome</label><select id="result"><option value="">All outcomes</option>{''.join(f'<option value="{k}">{v}</option>' for k,v in OUTCOMES.items())}</select><label for="rate">Assumed line rate</label><select id="rate">{speed_opts}</select></div>'''
-        home=f'''<div class="intro"><h1>Slow Web</h1><a href="#transfer">Race a file against dial-up</a> · <a href="./modem-pool/">Run a 72-line dial-up network</a> · <a href="#results">Jump to JavaScript-off browser checks ↓</a></div>
+        home=f'''<div class="intro"><h1>Slow Web</h1><a href="#transfer">Race a file against dial-up</a> · <a href="./modem-pool/">Run a 72-line dial-up network</a> · <a href="./pocket-freenet/">Build a 512-byte Pocket FreeNet page</a> · <a href="#results">Jump to JavaScript-off browser checks ↓</a></div>
 <div class="old-web-links" role="navigation" aria-label="Internet history" style="display:flex;flex-wrap:wrap;gap:.35rem 1rem;margin:.6rem 0 .85rem;font-size:.9rem;font-weight:700;line-height:1.5">
   <a href="https://coolcode.ca/topics/what-happened-to-old-websites/">Old Web Explorer</a>
   <a href="https://coolcode.ca/topics/what-happened-to-old-websites/#evening=1999">Spend an evening in 1999 <span aria-hidden="true">→</span></a>

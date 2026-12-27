@@ -1,7 +1,7 @@
 {
   "id": "slowweb",
   "title": "Slow Web",
-  "description": "Load illustrated postcards from every Canadian province and territory over simulated dial-up, DSL or fibre. Run a Halifax modem pool and see what dial-up lines cost.",
+  "description": "Build a tiny offline homepage, race a file over simulated dial-up or run a Halifax modem pool. Compare how websites work with JavaScript off.",
   "category": "explorers",
   "tags": [
     "low bandwidth",
@@ -17,7 +17,12 @@
     "Chebucto Community Net",
     "busy signal",
     "modem pool",
-    "fibre"
+    "fibre",
+    "Pocket FreeNet",
+    "offline homepage",
+    "text only",
+    "line server",
+    "download budget"
   ],
   "icon": "activity",
   "url": "/slowweb/",
@@ -47,7 +52,16 @@
   "result_directory": {
     "path": "records/",
     "title": "Website tasks tested with JavaScript off",
-    "additional_paths": ["modem-pool/"]
+    "additional_paths": [
+      "modem-pool/",
+      "pocket-freenet/"
+    ]
   },
-  "task_label": "Simulate dial-up speeds and find websites that work without JavaScript"
+  "task_label": "Simulate dial-up speeds and find websites that work without JavaScript",
+  "use_cases": [
+    {
+      "path": "pocket-freenet/",
+      "title": "Pocket FreeNet · Build a tiny offline homepage"
+    }
+  ]
 }

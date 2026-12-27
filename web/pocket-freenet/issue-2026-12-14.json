@@ -1,0 +1,509 @@
+{
+ "date": "2026-12-14",
+ "weatherRetrieved": "2026-12-26",
+ "edition": "2026_11_November_20261118",
+ "scheduleRetrieved": "2026-12-26T14:55:45Z",
+ "chartRetrieved": "2026-12-18",
+ "cities": [
+  {
+   "town": "Halifax",
+   "id": "8202251",
+   "label": "Halifax Stanfield",
+   "old": "8202250",
+   "high": 12,
+   "low": -0.6,
+   "board": {
+    "stop": "1073",
+    "direction": "Halifax to Alderney",
+    "route": "FerD",
+    "times": [
+     24300,
+     26100,
+     27000,
+     27900,
+     28800,
+     29700,
+     30600,
+     31500,
+     32400,
+     33300,
+     34200,
+     35100,
+     36000,
+     36900,
+     37800,
+     38700,
+     39600,
+     40500,
+     41400,
+     42300,
+     43200,
+     44100,
+     45000,
+     45900,
+     46800,
+     47700,
+     48600,
+     49500,
+     50400,
+     51300,
+     52200,
+     53100,
+     54000,
+     54900,
+     55800,
+     56700,
+     57600,
+     58500,
+     59400,
+     60300,
+     61200,
+     62100,
+     63000,
+     63900,
+     64800,
+     65700,
+     66600,
+     67500,
+     68400,
+     69300,
+     70200,
+     71100,
+     72000,
+     72900,
+     74700,
+     76500,
+     78300,
+     80100,
+     81900,
+     83700,
+     85500
+    ]
+   }
+  },
+  {
+   "town": "Dartmouth",
+   "id": "8202251",
+   "label": "Halifax Stanfield",
+   "old": "8202250",
+   "high": 12,
+   "low": -0.6,
+   "board": {
+    "stop": "1074",
+    "direction": "Alderney to Halifax",
+    "route": "FerD",
+    "times": [
+     23400,
+     25200,
+     26100,
+     27000,
+     27900,
+     28800,
+     29700,
+     30600,
+     31500,
+     32400,
+     33300,
+     34200,
+     35100,
+     36000,
+     36900,
+     37800,
+     38700,
+     39600,
+     40500,
+     41400,
+     42300,
+     43200,
+     44100,
+     45000,
+     45900,
+     46800,
+     47700,
+     48600,
+     49500,
+     50400,
+     51300,
+     52200,
+     53100,
+     54000,
+     54900,
+     55800,
+     56700,
+     57600,
+     58500,
+     59400,
+     60300,
+     61200,
+     62100,
+     63000,
+     63900,
+     64800,
+     65700,
+     66600,
+     67500,
+     68400,
+     69300,
+     70200,
+     71100,
+     72000,
+     73800,
+     75600,
+     77400,
+     79200,
+     81000,
+     82800,
+     84600
+    ]
+   }
+  },
+  {
+   "town": "Woodside",
+   "id": "8202251",
+   "label": "Halifax Stanfield",
+   "old": "8202250",
+   "high": 12,
+   "low": -0.6,
+   "board": {
+    "stop": "1075",
+    "direction": "Woodside to Halifax",
+    "route": "FerW",
+    "times": [
+     23820,
+     24720,
+     25620,
+     26520,
+     27420,
+     28320,
+     29220,
+     30120,
+     31020,
+     31920,
+     32820,
+     33720,
+     34620,
+     36420,
+     38220,
+     40020,
+     41820,
+     43620,
+     45420,
+     47220,
+     49020,
+     50820,
+     52620,
+     53520,
+     54420,
+     55320,
+     56220,
+     57120,
+     58020,
+     58920,
+     59820,
+     60720,
+     61620,
+     62520,
+     63420,
+     64320,
+     65220,
+     67020,
+     68820,
+     70620,
+     72420,
+     74220
+    ]
+   }
+  },
+  {
+   "town": "Toronto",
+   "id": "6158731",
+   "label": "Toronto Pearson",
+   "old": "6158350",
+   "high": 7.9,
+   "low": 2.2
+  },
+  {
+   "town": "Montréal",
+   "id": "7025251",
+   "label": "Montréal Trudeau",
+   "old": "7025250",
+   "high": 13.8,
+   "low": 5.4
+  },
+  {
+   "town": "Vancouver",
+   "id": "1108395",
+   "label": "Vancouver Intl",
+   "old": "1108447",
+   "high": 10.8,
+   "low": 4.9
+  }
+ ],
+ "chart": [
+  [
+   "1994-12-26",
+   "Always",
+   "Bon Jovi"
+  ],
+  [
+   "1995-01-02",
+   "Always",
+   "Bon Jovi"
+  ],
+  [
+   "1995-01-09",
+   "On Bended Knee",
+   "Boyz II Men"
+  ],
+  [
+   "1995-01-16",
+   "On Bended Knee",
+   "Boyz II Men"
+  ],
+  [
+   "1995-01-23",
+   "On Bended Knee",
+   "Boyz II Men"
+  ],
+  [
+   "1995-01-30",
+   "Insensitive",
+   "Jann Arden"
+  ],
+  [
+   "1995-02-06",
+   "Insensitive",
+   "Jann Arden"
+  ],
+  [
+   "1995-02-13",
+   "Insensitive",
+   "Jann Arden"
+  ],
+  [
+   "1995-02-20",
+   "Bang and Blame",
+   "R.E.M."
+  ],
+  [
+   "1995-02-27",
+   "Bang and Blame",
+   "R.E.M."
+  ],
+  [
+   "1995-03-06",
+   "Take a Bow",
+   "Madonna"
+  ],
+  [
+   "1995-03-13",
+   "Take a Bow",
+   "Madonna"
+  ],
+  [
+   "1995-03-20",
+   "Strong Enough",
+   "Sheryl Crow"
+  ],
+  [
+   "1995-03-27",
+   "Strong Enough",
+   "Sheryl Crow"
+  ],
+  [
+   "1995-04-03",
+   "Strong Enough",
+   "Sheryl Crow"
+  ],
+  [
+   "1995-04-10",
+   "I Know",
+   "Dionne Farris"
+  ],
+  [
+   "1995-04-17",
+   "Believe",
+   "Elton John"
+  ],
+  [
+   "1995-04-24",
+   "Believe",
+   "Elton John"
+  ],
+  [
+   "1995-05-01",
+   "Believe",
+   "Elton John"
+  ],
+  [
+   "1995-05-08",
+   "Believe",
+   "Elton John"
+  ],
+  [
+   "1995-05-15",
+   "No More 'I Love You's",
+   "Annie Lennox"
+  ],
+  [
+   "1995-05-22",
+   "No More 'I Love You's",
+   "Annie Lennox"
+  ],
+  [
+   "1995-05-29",
+   "Have You Ever Really Loved a Woman?",
+   "Bryan Adams"
+  ],
+  [
+   "1995-06-05",
+   "Have You Ever Really Loved a Woman?",
+   "Bryan Adams"
+  ],
+  [
+   "1995-06-12",
+   "Have You Ever Really Loved a Woman?",
+   "Bryan Adams"
+  ],
+  [
+   "1995-06-19",
+   "Have You Ever Really Loved a Woman?",
+   "Bryan Adams"
+  ],
+  [
+   "1995-06-26",
+   "Have You Ever Really Loved a Woman?",
+   "Bryan Adams"
+  ],
+  [
+   "1995-07-03",
+   "Leave Virginia Alone",
+   "Rod Stewart"
+  ],
+  [
+   "1995-07-10",
+   "Leave Virginia Alone",
+   "Rod Stewart"
+  ],
+  [
+   "1995-07-17",
+   "I'll Be There for You",
+   "The Rembrandts"
+  ],
+  [
+   "1995-07-24",
+   "I'll Be There for You",
+   "The Rembrandts"
+  ],
+  [
+   "1995-07-31",
+   "I'll Be There for You",
+   "The Rembrandts"
+  ],
+  [
+   "1995-08-07",
+   "I'll Be There for You",
+   "The Rembrandts"
+  ],
+  [
+   "1995-08-14",
+   "I'll Be There for You",
+   "The Rembrandts"
+  ],
+  [
+   "1995-08-21",
+   "Only Wanna Be with You",
+   "Hootie & the Blowfish"
+  ],
+  [
+   "1995-08-28",
+   "Only Wanna Be with You",
+   "Hootie & the Blowfish"
+  ],
+  [
+   "1995-09-04",
+   "I Wish You Well",
+   "Tom Cochrane"
+  ],
+  [
+   "1995-09-11",
+   "I Wish You Well",
+   "Tom Cochrane"
+  ],
+  [
+   "1995-09-18",
+   "Only Wanna Be with You",
+   "Hootie & the Blowfish"
+  ],
+  [
+   "1995-09-25",
+   "Til I Hear It from You",
+   "Gin Blossoms"
+  ],
+  [
+   "1995-10-02",
+   "Til I Hear It from You",
+   "Gin Blossoms"
+  ],
+  [
+   "1995-10-09",
+   "Til I Hear It from You",
+   "Gin Blossoms"
+  ],
+  [
+   "1995-10-16",
+   "Til I Hear It from You",
+   "Gin Blossoms"
+  ],
+  [
+   "1995-10-23",
+   "Til I Hear It from You",
+   "Gin Blossoms"
+  ],
+  [
+   "1995-10-30",
+   "Til I Hear It from You",
+   "Gin Blossoms"
+  ],
+  [
+   "1995-11-06",
+   "Back for Good",
+   "Take That"
+  ],
+  [
+   "1995-11-13",
+   "Back for Good",
+   "Take That"
+  ],
+  [
+   "1995-11-20",
+   "Fantasy",
+   "Mariah Carey"
+  ],
+  [
+   "1995-11-27",
+   "Fantasy",
+   "Mariah Carey"
+  ],
+  [
+   "1995-12-04",
+   "Hand in My Pocket",
+   "Alanis Morissette"
+  ],
+  [
+   "1995-12-11",
+   "Hand in My Pocket",
+   "Alanis Morissette"
+  ],
+  [
+   "1995-12-18",
+   "Hand in My Pocket",
+   "Alanis Morissette"
+  ],
+  [
+   "1995-12-25",
+   "Hand in My Pocket",
+   "Alanis Morissette"
+  ]
+ ]
+}

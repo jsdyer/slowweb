@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pocket FreeNet · Make a tiny offline homepage · CoolCode</title>
+<meta name="description" content="Build a tiny Canadian homepage on a dial-up budget. Choose weather, a ferry board, music and local news. Save one offline file or serve it at modem speed.">
+<link rel="canonical" href="https://coolcode.ca/slowweb/pocket-freenet/">
+<link rel="icon" href="./line.svg"><link rel="stylesheet" href="./desk.css">
+<script type="module" src="./app.mjs"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+</head><body data-tool-id="slowweb"><main>
+<nav><a href="../">← Slow Web</a><a href="/freenet-echo/">FreeNet Echo</a><a href="/">CoolCode.ca</a></nav>
+<header><div><small>COMMUNITY NETWORK &nbsp; / &nbsp; NO. 01</small><h1>Pocket FreeNet</h1></div><p>What fits on a dial-up homepage?<br>Pick what matters. Take it offline.</p></header>
+<p class="info">Saved issue · 14 December 2026 · Independent simulation · No account or ads · <a href="/about/">About CoolCode</a></p>
+<noscript><p>The editor needs JavaScript. The <a href="./issue.html">tiny Halifax edition</a> works without it.</p></noscript>
+<section class="desk">
+<form id="editor">
+<div class="row"><h2>Edit the issue</h2><button type="button" id="reset">Reset</button></div>
+<label>Community<select id="city"></select></label>
+<div class="toggle"><label><input type="checkbox" checked id="weather"> Weather</label><output id="weatherSize"></output></div>
+<div class="toggle"><label><input type="checkbox" checked id="transit"> Ferry board</label><output id="transitSize"></output></div>
+<label id="startLine">Show departures from <input id="start" type="time" value="07:30"></label>
+<p id="boardHint" hidden>No saved ferry board for this city. Add your own notice below.</p>
+<div class="toggle"><label><input type="checkbox" checked id="music"> RPM rewind</label><output id="musicSize"></output></div>
+<label>Canadian singles chart · 1995<select id="track"></select></label>
+<label>Local wire · sample or your own note<textarea id="note" rows="2" maxlength="1200" spellcheck="false"></textarea></label>
+<details><summary>Make your own local edition</summary>
+<p>Replace the community title and enter your own dated weather and timetable. Uncheck any saved sections you don’t want. Switching community clears these overrides.</p>
+<label>Title<input id="name" maxlength="60" placeholder="Our community"></label>
+<label>Weather<textarea id="customWeather" maxlength="500" placeholder="Include station, source and date"></textarea></label>
+<label>Notice board<textarea id="customBoard" maxlength="1000" placeholder="Times, date and source"></textarea></label></details>
+<div class="row"><label>File<select id="format"><option value="plain">Text</option><option value="html">HTML</option></select></label><label>Budget · B<input id="budget" type="number" min="128" max="65536" value="512" required></label>
+<label>Line · kbps<select id="speed"><option>1.2</option><option>2.4</option><option>9.6</option><option selected>14.4</option><option>33.6</option><option>56</option></select></label></div>
+</form>
+<article>
+<div class="terminal"><div class="title"><span>● CONNECT</span><span>NODE 01 / CA</span></div><pre id="preview">Opening the issue…</pre><progress max="1" id="load" value="0" aria-label="Simulated transfer"></progress></div>
+<div class="stats"><div>File size<b id="bytes"></b></div><div>Budget<b id="balance"></b></div><div>Line time<b id="duration"></b></div></div>
+<progress id="meter" max="512" aria-label="Bytes used out of target"></progress>
+<div class="buttons"><button id="play" disabled>▶ Send</button><button id="save" disabled>Save offline copy</button><a id="race" href="../#transfer">Race this file →</a></div>
+<p id="status" role="status"></p>
+</article></section>
+<section class="ways"><div><h2>Follow the signal</h2>
+<a id="listen" href="/decadebox/dial-a-day/">☎ Dial the chart date</a> · <a id="chart" href="/charttimemachine/">Explore the song</a> · <a id="archive" href="/weatherarchive/">See the weather record</a> · <a id="ferry" href="/halifaxnext/">Check the current ferry board</a></div>
+<div><h2>Try it on an old computer</h2><a href="./issue.html">Open a tiny HTML issue</a> · <a href="https://github.com/jsdyer/slowweb/tree/main/line">Run the Python line server</a> · <a href="/topics/what-happened-to-old-websites/#evening=1999">Spend an evening online</a></div></section>
+<details><summary>Bytes, sources and privacy</summary>
+<p>All editing happens locally. No uploads or automatic saves. Your note appears in the exported file. The static edition works without scripts or a network. Links to other pages and source credits open online. The library swap is fictional.</p>
+<p>The byte meter counts the entire selected file in UTF-8. Each switch shows the difference including its credits. Playback reveals visible text over the selected file’s calculated duration. Ideal line time equals bytes × 8 ÷ bits per second. Modem negotiation, framing, latency and compression are excluded. The editor itself is outside this budget.</p>
+<p>December 14, 2026 weather from <a href="https://api.weather.gc.ca/collections/climate-daily">ECCC GeoMet</a>, retrieved December 26. Contains information licensed under the <a href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence – Canada</a>. Dartmouth and Woodside use the Stanfield station.</p>
+<p>Historical schedule only, in Atlantic time. <a href="/halifaxnext/one-more-minute/">One More Minute</a> uses the connecting bus and ferry schedule. Halifax Next’s November 2026 GTFS edition, retrieved December 26, under the <a href="https://data-hrm.hub.arcgis.com/pages/open-data-licence">Halifax Open Data Licence</a>. No affiliation or endorsement.</p>
+<p>The 1995 RPM chart listings come from <a href="/decadebox/">Decade Box</a>, December 18 edition. Adapted from <a href="https://en.wikipedia.org/wiki/List_of_number-one_singles_of_1995_(Canada)">Wikipedia contributors</a>, shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Dial a Day uses its own historical station for that city.</p></details>
+<footer>By Jeffrey Dyer · <a href="https://github.com/jsdyer/slowweb">Source and editions</a> · <a href="/report/?tool=slowweb">Report a correction</a></footer>
+</main></body></html>
